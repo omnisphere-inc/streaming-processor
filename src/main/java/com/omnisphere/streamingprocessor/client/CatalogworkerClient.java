@@ -10,7 +10,7 @@ public class CatalogworkerClient {
 
     public String fetchCatalogworker(String id) {
         return client.get()
-                .uri("/catalogworker/" + id)
+                .uri("/v2/catalogworker/" + id)
                 .retrieve()
                 .bodyToMono(String.class)
                 .block();
