@@ -3,7 +3,7 @@ package com.omnisphere.streamingprocessor.controller;
 import org.springframework.web.bind.annotation.*;
 import com.omnisphere.streamingprocessor.client.CatalogworkerClient;
 @RestController
-@RequestMapping("/streamingprocessor")
+@RequestMapping("/v2")
 public class StreamingprocessorController {
     private final CatalogworkerClient catalogworkerClient;
     public StreamingprocessorController(CatalogworkerClient catalogworkerClient) {
@@ -12,6 +12,6 @@ public class StreamingprocessorController {
 
     @GetMapping("/{id}")
     public String getStreamingprocessor(@PathVariable String id) {
-        String catalogworkerData = catalogworkerClient.fetchCatalogworker(id);        return "streaming-processor data for ID: " + id;
+        String catalogworkerData = catalogworkerClient.fetchCatalogworker(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }
