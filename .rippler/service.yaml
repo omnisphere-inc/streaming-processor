@@ -1,0 +1,5 @@
+service: streaming-processor
+organization: omnisphere-inc
+version: 1.0.0
+dependencies:
+  - catalog-worker
